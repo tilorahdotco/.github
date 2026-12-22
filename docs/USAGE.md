@@ -20,7 +20,7 @@ jobs:
 | `security.yml` | Parallel jobs `Secret scan` (gitleaks CLI: the PR commits on a pull request, on push and manual runs the history of the checked-out commit, on the weekly schedule every branch) and `Dependency audit`. | `secret-scan`, `audit`, `audit-level`, `working-directory`, `runner` | none |
 | `deploy-cpanel.yml` | Job `Deploy` (cPanel Git pull), then `Verify live` (HTTP 200 and byte compare). | `trigger`, `cpanel-repo`, `branch`, `host` (required), `verify-url`, `live-base-url`, `live-files`, `runner` | `CPANEL_USER`, `CPANEL_PASSWORD` |
 | `deploy-cloudflare.yml` | Job `Build`, then `Deploy` (wrangler) from the built artifact. Manual release only. | `node-version`, `install`, `build`, `check`, `wrangler-version`, `command`, `runner` | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` |
-| `pr-agent.yml` | Job `PR-Agent`: AI review of each PR with PR-Agent on Claude (Opus 5.5 reviews, Haiku 5.5 for `/ask` and `/improve`), and `/review`, `/improve`, `/ask` comments. No stored key: it exchanges GitHub's identity token for a 15-minute Anthropic token. | `runner`, `timeout-minutes` | none |
+| `pr-agent.yml` | Job `PR-Agent`: AI review of each PR with PR-Agent on Claude (Opus 5.6 reviews, Haiku 5.5 for `/ask` and `/improve`), and `/review`, `/improve`, `/ask` comments. No stored key: it exchanges GitHub's identity token for a 15-minute Anthropic token. | `runner`, `timeout-minutes` | none |
 | `closure-comment.yml` | Job `Closure needs a comment`: reopens an issue, or an unmerged PR, closed without a closer comment of 10 or more characters. Skips bots, closes by a merged PR or commit, and a tracker sync within 5 minutes after a merged PR. Caller triggers: `issues: [closed]` and `pull_request: [closed]` (`pull_request_target: [closed]` in public repositories, so fork PRs get a write token), with `issues: write`, `pull-requests: write`, `contents: read`. | `runner` (default `vars.LIGHT_RUNNER`, then `cjbb2-ci`), `contributing-link`, `timeout-minutes` | none |
 
 Rules:
@@ -230,9 +230,9 @@ jobs:
 - Tokens act as the `pr-agents` service account and work only in the `pr-cicd`
   Anthropic workspace, which has its own spend limit. No repository needs an
   Anthropic secret.
-- Reviews (automatic, or a `/review` comment) use Claude Opus 5.5 at high effort.
+- Reviews (automatic, or a `/review` comment) use Claude Opus 5.6 at high effort.
   The `/ask` and `/improve` comment commands use Claude Haiku 5.5 at medium effort.
-  Sonnet 5.5 runs only when the chosen model fails. The workflow's settings win
+  Sonnet 5.6 runs only when the chosen model fails. The workflow's settings win
   over a `model` in a repository's `.pr_agent.toml`; use that file for
   `[pr_reviewer] extra_instructions`. No other PR-Agent command runs.
 - A fork PR gets no automatic review. A maintainer's `/review` comment on it runs
