@@ -103,6 +103,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           CONFIG.MODEL: ${{ (startsWith(github.event.comment.body, '/ask') || startsWith(github.event.comment.body, '/improve')) && 'anthropic/claude-haiku-5-5' || 'anthropic/claude-opus-5-6' }}
           CONFIG.FALLBACK_MODELS: '["anthropic/claude-sonnet-5-6"]'
+          # The pinned image does not know these models and would cap each answer, thinking
+          # included, at 4,096 tokens.
+          CONFIG.MAX_OUTPUT_TOKENS: "32000"
           CONFIG.ENABLE_CLAUDE_ADAPTIVE_THINKING: "true"
           CONFIG.REASONING_EFFORT: ${{ (startsWith(github.event.comment.body, '/ask') || startsWith(github.event.comment.body, '/improve')) && 'medium' || 'high' }}
           github_action_config.auto_review: "true"
